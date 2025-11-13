@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Literature Reading App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>English Literature Reading App</h1>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- PDF Section (Left 2/3) -->
+        <section class="pdf-section">
+            <!-- Drag and Drop Zone -->
+            <div id="pdf-drop-zone">
+                <input type="file" id="pdf-file-input" accept=".pdf">
+                <div class="drop-zone-content">
+                    <div class="drop-zone-icon">📄</div>
+                    <h2>Drag & Drop PDF Here</h2>
+                    <p>or click to browse files</p>
+                </div>
+            </div>
+
+            <!-- PDF Canvas Container (Hidden initially) -->
+            <div id="pdf-canvas-container">
+                <div style="position: relative; display: inline-block;">
+                    <canvas id="pdf-canvas"></canvas>
+                    <div id="text-layer" class="text-layer"></div>
+                </div>
+            </div>
+
+            <!-- PDF Controls (Hidden initially) -->
+            <div class="pdf-controls">
+                <button id="prev-page">Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-page">Next</button>
+            </div>
+        </section>
+
+        <!-- Translation Panel (Right 1/3) -->
+        <aside class="translation-panel">
+            <h2>Translation Tools</h2>
+            <div class="translation-content">
+                <!-- Selected Text Display -->
+                <div class="selected-text-section">
+                    <h3>Selected Text</h3>
+                    <p id="selected-text-display" class="empty">No text selected</p>
+                </div>
+
+                <!-- Translation Result Display -->
+                <div class="translation-result-section">
+                    <h3>Translation</h3>
+                    <p id="translation-display" class="empty">Select text from the PDF to translate</p>
+                </div>
+
+                <!-- Translation Buttons -->
+                <div class="translation-buttons">
+                    <button id="machine-translate-btn" class="btn-machine" disabled>Machine Translate</button>
+                    <button id="llm-translate-btn" class="btn-llm" disabled>LLM Translate</button>
+                    <button id="clear-btn" class="btn-clear" disabled>Clear</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Maintained by: <strong>shaohuahua</strong> | Email: <a href="mailto:Pengyh56@mail2.sysu.edu.cn">Pengyh56@mail2.sysu.edu.cn</a></p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
